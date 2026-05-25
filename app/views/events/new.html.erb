@@ -1,0 +1,34 @@
+<h1>Créer un événement</h1>
+
+<%= form_with model: @event do |f| %>
+  <% if @event.errors.any? %>
+    <ul>
+      <% @event.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <div>
+    <%= f.label :title, "Titre" %>
+    <%= f.text_field :title %>
+  </div>
+  <div>
+    <%= f.label :description, "Description" %>
+    <%= f.text_area :description %>
+  </div>
+  <div>
+    <%= f.label :price, "Prix (en centimes, 0 = gratuit)" %>
+    <%= f.number_field :price, min: 0 %>
+  </div>
+  <div>
+    <%= f.label :location, "Lieu" %>
+    <%= f.text_field :location %>
+  </div>
+  <div>
+    <%= f.label :starts_at, "Date et heure" %>
+    <%= f.datetime_field :starts_at %>
+  </div>
+
+  <%= f.submit "Créer l'événement" %>
+<% end %>

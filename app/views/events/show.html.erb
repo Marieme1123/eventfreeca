@@ -1,0 +1,17 @@
+<h1><%= @event.title %></h1>
+<p><%= @event.description %></p>
+<p>📍 <%= @event.location %></p>
+<p>📅 <%= @event.starts_at.strftime("%d/%m/%Y à %H:%M") %></p>
+<p>💶 <%= @event.is_free? ? "Gratuit" : "#{@event.price / 100.0} €" %></p>
+
+<% if user_signed_in? %>
+  <% if @event.user == current_user %>
+    <%= link_to "👥 Mon espace événement", event_attendances_path(@event) %>
+  <% elsif current_user.attended_events.include?(@event) %>
+    <p>✅ Tu participes déjà à cet événement.</p>
+  <% else %>
+    <%= link_to "🎟️ Rejoindre l'événement", new_event_attendance_path(@event) %>
+  <% end %>
+<% end %>
+
+<%= link_to "← Retour", events_path %>

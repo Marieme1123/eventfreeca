@@ -1,0 +1,12 @@
+<h1>Tous les événements</h1>
+
+<%= link_to "Créer un événement", new_event_path %>
+
+<% @events.each do |event| %>
+  <div>
+    <h2><%= link_to event.title, event %></h2>
+    <p>📍 <%= event.location %></p>
+    <p>📅 <%= event.starts_at.strftime("%d/%m/%Y à %H:%M") %></p>
+    <p>💶 <%= event.is_free? ? "Gratuit" : "#{event.price / 100.0} €" %></p>
+  </div>
+<% end %>

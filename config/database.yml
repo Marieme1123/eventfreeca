@@ -1,0 +1,19 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  username: postgres
+  password: "     "
+  host: localhost
+
+development:
+  <<: *default
+  database: eventfreeka_development
+
+test:
+  <<: *default
+  database: eventfreeka_test
+
+production:
+  <<: *default
+  database: eventfreeka_production

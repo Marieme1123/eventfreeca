@@ -1,0 +1,15 @@
+<h2>👥 Invités de "<%= @event.title %>"</h2>
+
+<%= link_to "✏️ Modifier / Supprimer l'événement", edit_event_path(@event) %>
+
+<% if @attendances.empty? %>
+  <p>Aucun participant pour l'instant.</p>
+<% else %>
+  <ul>
+    <% @attendances.each do |attendance| %>
+      <li><%= attendance.user.email %></li>
+    <% end %>
+  </ul>
+<% end %>
+
+<%= link_to "← Retour à l'événement", @event %>
